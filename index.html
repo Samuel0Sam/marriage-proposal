@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <header> A MARRIAGE PROPOSAL</header>
+    <h1>❤️💍</h1>
+    <h2>
+        <span class="pink">You are my happines,</span>
+         <span class="purple">  my peace,</span>
+          <span class="red"> and the person i want to spend forever with.</span> I can't imagine my future without you🥹💕 </h2>
+    <h1> WILL YOU MARRY ME?💍</h1>
+    <p> please pick "YES" 🥹🥹</p>
+    <button id="yesBtn">YES ❤️ </button>
+    <button id="noBtn">NO 💔</button>
+    <script>
+    
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+// Make NO run away
+function moveNoButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveNoButton();
+});
+noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    moveNoButton();
+});
+
+// YES acceptance message
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="text-align:center; padding:30px;">
+            <h1 style="color:#E75480; font-size:45px;">
+                OMG!!! 😍❤️
+            </h1>
+            <h2 style="color:#800020;">
+                WOW! YOU ACCEPTED ME! 💍
+            </h2>
+            <p style="font-size:25px; color:#800020;">
+                You just made me the happiest person alive!
+                I promise to love you, cherish you and make
+                you happy forever. ❤️🥹
+            </p>
+            <h1>FOREVER TOGETHER! 💕</h1>
+        </div>
+    `;
+});
+</script>
+    
+</body>
+</html>
